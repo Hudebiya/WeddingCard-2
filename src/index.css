@@ -1,0 +1,293 @@
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Great+Vibes&display=swap');
+
+:root {
+  --rose-background: #FFF6F3;
+  --rose-blush: #E8B4B8;
+  --rose-gold: #B76E79;
+  --rose-text: #4A2C2F;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #0B0B0B;
+  color: #0B0B0B;
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+#mobile-container {
+  background: var(--rose-background) !important;
+  color: var(--rose-text) !important;
+  isolation: isolate;
+}
+
+.dark #mobile-container {
+  background: var(--rose-text) !important;
+  color: var(--rose-background) !important;
+}
+
+#mobile-container > header,
+#mobile-container > main,
+#mobile-container > footer,
+#mobile-container > [class*="fixed"],
+#mobile-container > [class*="absolute"] {
+  position: relative;
+  z-index: 2;
+}
+
+#mobile-container::before,
+#mobile-container::after {
+  content: '';
+  position: absolute;
+  z-index: 3;
+  width: 8px;
+  height: 13px;
+  border-radius: 70% 30% 70% 30%;
+  background: rgba(232, 180, 184, 0.58);
+  pointer-events: none;
+  animation: petal-fall 12s linear infinite;
+}
+
+#mobile-container::before {
+  top: -20px;
+  left: 24%;
+  box-shadow: 110px 180px rgba(183, 110, 121, 0.28), 250px 420px rgba(232, 180, 184, 0.32);
+}
+
+#mobile-container::after {
+  top: -40px;
+  left: 62%;
+  animation-duration: 15s;
+  animation-delay: -7s;
+  box-shadow: -210px 260px rgba(183, 110, 121, 0.26), 80px 520px rgba(232, 180, 184, 0.28);
+}
+
+/* Glassmorphism Effect */
+.glass-panel {
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+/* 🌟 CUSTOM ROUNDED GOLDEN SCROLLBAR (Mobile Screen ke Andar) */
+#mobile-container::-webkit-scrollbar {
+  width: 5px;
+}
+
+#mobile-container::-webkit-scrollbar-track {
+  background: transparent;
+  margin: 24px 0; /* Corners se scrollbar ko andar rakhta hai */
+}
+
+#mobile-container::-webkit-scrollbar-thumb {
+  background: rgba(183, 110, 121, 0.45);
+  border-radius: 9999px; /* 100% Fully Rounded */
+}
+
+#mobile-container::-webkit-scrollbar-thumb:hover {
+  background: rgba(183, 110, 121, 0.8);
+}
+
+.hero-floral {
+  background: var(--rose-background);
+}
+
+.dark .hero-floral {
+  background: var(--rose-text);
+}
+
+.hero-floral-frame {
+  min-height: 470px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(183, 110, 121, 0.58);
+  border-radius: 210px 210px 24px 24px;
+  background: rgba(255, 246, 243, 0.94);
+  box-shadow: 0 16px 36px rgba(74, 44, 47, 0.08);
+  animation: floral-fade-up 900ms ease-out both;
+}
+
+.dark .hero-floral-frame {
+  background: rgba(74, 44, 47, 0.96);
+  box-shadow: 0 16px 36px rgba(0, 0, 0, 0.18);
+}
+
+.hero-floral-frame::before {
+  content: '';
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(232, 180, 184, 0.28);
+  border-radius: 203px 203px 18px 18px;
+  pointer-events: none;
+}
+
+.hero-script {
+  font-family: 'Great Vibes', 'Cormorant Garamond', cursive;
+  font-weight: 400;
+  text-wrap: balance;
+}
+
+.floral-corner {
+  position: absolute;
+  width: 76px;
+  height: 76px;
+  fill: none;
+  stroke: var(--rose-gold);
+  stroke-width: 1.25;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  opacity: 0.72;
+}
+
+.floral-corner-top-left {
+  top: 18px;
+  left: 18px;
+}
+
+.floral-corner-bottom-right {
+  right: 18px;
+  bottom: 18px;
+  transform: rotate(180deg);
+}
+
+.floral-divider {
+  width: 150px;
+  height: 12px;
+  margin: 0 auto;
+  border-top: 1px solid rgba(183, 110, 121, 0.65);
+  position: relative;
+}
+
+.floral-divider span {
+  position: absolute;
+  width: 7px;
+  height: 7px;
+  left: 50%;
+  top: -4px;
+  transform: translateX(-50%) rotate(45deg);
+  background: var(--rose-gold);
+  border: 1px solid var(--rose-background);
+  border-radius: 50% 50% 50% 0;
+}
+
+#mobile-container main section,
+#mobile-container > footer {
+  background: var(--rose-background) !important;
+  color: var(--rose-text) !important;
+  animation: floral-fade-up 700ms ease-out both;
+}
+
+.dark #mobile-container main section,
+.dark #mobile-container > footer {
+  background: var(--rose-text) !important;
+  color: var(--rose-background) !important;
+}
+
+#mobile-container main section:nth-of-type(even) {
+  background: rgba(232, 180, 184, 0.16) !important;
+}
+
+.dark #mobile-container main section:nth-of-type(even) {
+  background: rgba(183, 110, 121, 0.12) !important;
+}
+
+#mobile-container [class*="rounded-"][class*="border"] {
+  border-radius: 18px;
+  box-shadow: 0 8px 24px rgba(74, 44, 47, 0.07);
+}
+
+#mobile-container [class*="border-amber"],
+#mobile-container [class*="border-gold"] {
+  border-color: rgba(183, 110, 121, 0.55) !important;
+}
+
+#mobile-container [class*="text-amber"],
+#mobile-container [class*="text-gold"],
+#mobile-container [class*="text-ivory"] {
+  color: var(--rose-gold) !important;
+}
+
+.dark #mobile-container [class*="text-stone"],
+.dark #mobile-container [class*="text-amber"],
+.dark #mobile-container [class*="text-gold"],
+.dark #mobile-container [class*="text-ivory"] {
+  color: var(--rose-background) !important;
+}
+
+#mobile-container [class*="bg-amber"],
+#mobile-container [class*="bg-gold"] {
+  background-color: rgba(232, 180, 184, 0.12) !important;
+}
+
+#mobile-container [class*="bg-white"],
+#mobile-container [class*="bg-ivory"],
+#mobile-container [class*="bg-stone-800"],
+#mobile-container [class*="bg-stone-900"],
+#mobile-container [class*="bg-stone-950"],
+#mobile-container [class*="bg-black"] {
+  background-color: rgba(255, 246, 243, 0.96) !important;
+  color: var(--rose-text) !important;
+}
+
+.dark #mobile-container [class*="bg-white"],
+.dark #mobile-container [class*="bg-ivory"],
+.dark #mobile-container [class*="bg-stone"] {
+  background-color: rgba(74, 44, 47, 0.94) !important;
+  color: var(--rose-background) !important;
+}
+
+#mobile-container h1,
+#mobile-container h2,
+#mobile-container h3,
+#mobile-container h4 {
+  color: var(--rose-text);
+  font-family: 'Cormorant Garamond', Georgia, serif;
+}
+
+.dark #mobile-container h1,
+.dark #mobile-container h2,
+.dark #mobile-container h3,
+.dark #mobile-container h4 {
+  color: var(--rose-background);
+}
+
+@keyframes petal-fall {
+  0% {
+    transform: translate3d(0, -30px, 0) rotate(0deg);
+  }
+  100% {
+    transform: translate3d(28px, 115vh, 0) rotate(220deg);
+  }
+}
+
+@keyframes floral-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  #mobile-container::before,
+  #mobile-container::after,
+  #mobile-container *,
+  #mobile-container *::before,
+  #mobile-container *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
