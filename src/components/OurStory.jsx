@@ -1,4 +1,3 @@
-import React from 'react';
 import { weddingData } from '../data/weddingData';
 
 export default function OurStory() {

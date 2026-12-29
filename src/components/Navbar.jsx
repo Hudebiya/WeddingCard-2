@@ -1,4 +1,3 @@
-import React from 'react';
 import { weddingData } from '../data/weddingData';
 
 export default function Navbar({ darkMode, setDarkMode }) {
@@ -17,7 +16,7 @@ export default function Navbar({ darkMode, setDarkMode }) {
           </span>
         </a>
 
-        {/* Actions: Theme Toggle & RSVP */}
+        {/* Actions: Theme Toggle, Schedule & RSVP */}
         <div className="flex items-center gap-2">
           <button
             onClick={() => setDarkMode(!darkMode)}
@@ -35,6 +34,13 @@ export default function Navbar({ darkMode, setDarkMode }) {
               </svg>
             )}
           </button>
+
+          <a
+            href="#schedule"
+            className="px-2 py-1.5 rounded-full text-stone-800 dark:text-amber-200 font-sans font-semibold text-[10px] tracking-wider uppercase"
+          >
+            Schedule
+          </a>
 
           <a
             href="#rsvp"

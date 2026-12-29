@@ -1,13 +1,8 @@
-import React from 'react';
-import { Sparkles } from 'lucide-react';
-
 export default function DressCode() {
   const colors = [
-    { name: "Champagne", hex: "var(--rose-background)" },
-    { name: "Soft Sage", hex: "var(--rose-blush)" },
-    { name: "Warm Gold", hex: "var(--rose-gold)" },
-    { name: "Dusky Rose", hex: "var(--rose-gold)" },
-    { name: "Midnight Navy", hex: "var(--rose-text)" },
+    { name: "Blush", hex: "var(--rose-blush)" },
+    { name: "Rose Gold", hex: "var(--rose-gold)" },
+    { name: "Deep Plum", hex: "var(--rose-text)" },
   ];
 
   return (
@@ -31,8 +26,8 @@ export default function DressCode() {
 
         {/* Color Palette Swatches */}
         <div className="flex flex-wrap items-center justify-center gap-6 sm:gap-8">
-          {colors.map((c, i) => (
-            <div key={i} className="flex flex-col items-center group">
+          {colors.map((c) => (
+            <div key={c.name} className="flex flex-col items-center group">
               <div
                 style={{ backgroundColor: c.hex }}
                 className="w-14 h-14 sm:w-16 sm:h-16 rounded-full shadow-lg border-2 border-white dark:border-stone-800 transition-transform group-hover:scale-110"

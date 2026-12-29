@@ -1,4 +1,3 @@
-import React from 'react';
 import { weddingData } from '../data/weddingData';
 
 export default function VenueSection() {
@@ -36,29 +35,9 @@ export default function VenueSection() {
           </div>
 
           <div className="space-y-6">
-            <h3 className="font-serif text-3xl text-stone-900 dark:text-ivory-50">
-              An Idyllic Haven in the South of France
-            </h3>
             <p className="text-stone-600 dark:text-stone-300 font-sans text-sm leading-relaxed">
-              Nestled between olive groves and blooming lavender fields, {venue.name} offers timeless 18th-century French architecture with romantic stone arches and panoramic sunset views.
+              We look forward to welcoming you to {venue.name} to celebrate together.
             </p>
-
-            <div className="space-y-3 pt-2">
-              <div className="flex items-center gap-3 text-stone-700 dark:text-stone-300 text-sm">
-                <svg className="w-5 h-5 text-gold-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M19 17h2c.6 0 1-.4 1-1v-3c0-.9-.7-1.7-1.5-1.9C18.7 10.6 16 10 16 10s-1.3-1.4-2.2-2.3c-.5-.4-1.1-.7-1.8-.7H5c-.6 0-1.1.4-1.4.9l-1.4 2.9C2.1 11.1 2 11.5 2 12v4c0 .6.4 1 1 1h2" />
-                  <circle cx="7" cy="17" r="2" />
-                  <circle cx="17" cy="17" r="2" />
-                </svg>
-                <span>Complimentary valet parking available at the estate gates.</span>
-              </div>
-              <div className="flex items-center gap-3 text-stone-700 dark:text-stone-300 text-sm">
-                <svg className="w-5 h-5 text-gold-500" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" d="M18 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V4a2 2 0 0 0-2-2Z" />
-                </svg>
-                <span>Special guest rates reserved at Hotel Le Bastide nearby.</span>
-              </div>
-            </div>
 
             <div className="pt-4">
               <a

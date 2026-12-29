@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 
 export default function PhotoGallery() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -73,7 +73,9 @@ export default function PhotoGallery() {
               <img
                 src={photo.url}
                 alt={photo.caption}
-                className="w-full h-full object-cover object-center filter brightness-[0.9] transform duration-1000 scale-100 group-hover:scale-105"
+                className={`gallery-photo w-full h-full object-cover object-center filter brightness-[0.9] ${
+                  index === currentIndex ? 'is-active' : ''
+                }`}
               />
               
               {/* Bottom Caption Overlay */}

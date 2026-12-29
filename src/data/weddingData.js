@@ -12,10 +12,3 @@ export const weddingData = {
   },
   hashtag: '#AriaAndZayd2027',
 };
-
-export const coupleNames = weddingData.coupleNames;
-export const dateTime = weddingData.dateTime;
-export const venue = weddingData.venue;
-export const hashtag = weddingData.hashtag;
-
-export default weddingData;

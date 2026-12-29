@@ -1,20 +1,63 @@
-import React, { useState, useRef, useEffect } from 'react';
-import goldenVideo from "../assets/video (1).mp4";
+import { useState, useRef, useEffect } from 'react';
+import introVideo from '../assets/intro.mp4';
+import { weddingData } from '../data/weddingData';
+
+const seededValue = (seed) => ((seed * 9301 + 49297) % 233280) / 233280;
+const petals = Array.from({ length: 18 }, (_, id) => ({
+  id,
+  left: `${seededValue(id + 1) * 95}%`,
+  duration: `${4 + seededValue(id + 19) * 4}s`,
+  delay: `${seededValue(id + 37) * 3}s`,
+  size: seededValue(id + 55) * 8 + 12,
+  rotation: seededValue(id + 73) * 360,
+}));
+
+const overlayMotionKeyframes = [
+  { time: 4.2, x: -8, y: 14, rotation: -14, scale: 0.84 },
+  { time: 4.55, x: 7, y: 8, rotation: 10, scale: 0.91 },
+  { time: 4.9, x: -4, y: 3, rotation: -5, scale: 0.96 },
+  { time: 5.25, x: 0, y: 0, rotation: 0, scale: 1 },
+  { time: 5.9, x: 0, y: 0, rotation: 0, scale: 1 },
+];
+
+const getOverlayMotion = (currentTime) => {
+  const nextIndex = overlayMotionKeyframes.findIndex((keyframe) => keyframe.time >= currentTime);
+  if (nextIndex === -1) return overlayMotionKeyframes[overlayMotionKeyframes.length - 1];
+  if (nextIndex === 0) return overlayMotionKeyframes[0];
+
+  const previous = overlayMotionKeyframes[nextIndex - 1];
+  const next = overlayMotionKeyframes[nextIndex];
+  const progress = (currentTime - previous.time) / (next.time - previous.time);
+
+  return {
+    x: previous.x + (next.x - previous.x) * progress,
+    y: previous.y + (next.y - previous.y) * progress,
+    rotation: previous.rotation + (next.rotation - previous.rotation) * progress,
+    scale: previous.scale + (next.scale - previous.scale) * progress,
+  };
+};
 
 export default function RoyalGateIntro({ onVideoEnd }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [isFading, setIsFading] = useState(false);
+  const [isEnded, setIsEnded] = useState(false);
+  const [showInvitationText, setShowInvitationText] = useState(false);
+  const [overlayMotion, setOverlayMotion] = useState(overlayMotionKeyframes[0]);
   const videoRef = useRef(null);
-
-  // Floating Petals
-  const petals = Array.from({ length: 18 }).map((_, i) => ({
-    id: i,
-    left: `${Math.random() * 95}%`,
-    duration: `${4 + Math.random() * 4}s`,
-    delay: `${Math.random() * 3}s`,
-    size: Math.random() * 8 + 12,
-    rotation: Math.random() * 360,
-  }));
+  const { coupleNames, dateTime } = weddingData;
+  const weddingDateParts = new Intl.DateTimeFormat('en-US', {
+    weekday: 'long',
+    month: 'long',
+    day: 'numeric',
+    year: 'numeric',
+    timeZone: 'UTC',
+  }).formatToParts(new Date(dateTime));
+  const weddingWeekday = weddingDateParts.find((part) => part.type === 'weekday').value;
+  const weddingDay = weddingDateParts.find((part) => part.type === 'day').value;
+  const weddingMonthYear = weddingDateParts
+    .filter((part) => part.type === 'month' || part.type === 'year')
+    .map((part) => part.value)
+    .join(' ');
 
   useEffect(() => {
     if (videoRef.current) {
@@ -25,8 +68,8 @@ export default function RoyalGateIntro({ onVideoEnd }) {
   }, []);
 
   const handleFinish = () => {
+    videoRef.current?.pause();
     setIsFading(true);
-    // Smooth fade out into the card
     setTimeout(() => {
       if (onVideoEnd) onVideoEnd();
     }, 700);
@@ -36,6 +79,14 @@ export default function RoyalGateIntro({ onVideoEnd }) {
     if (videoRef.current) {
       videoRef.current.play();
       setIsPlaying(true);
+    }
+  };
+
+  const handleVideoTimeUpdate = (event) => {
+    const video = event.currentTarget;
+    setOverlayMotion(getOverlayMotion(video.currentTime));
+    if (video.currentTime >= overlayMotionKeyframes[0].time) {
+      setShowInvitationText(true);
     }
   };
 
@@ -83,32 +134,82 @@ export default function RoyalGateIntro({ onVideoEnd }) {
       </div>
 
       {/* 3. YOUR MAIN VIDEO */}
-      <div className="relative z-20 w-full h-full overflow-hidden">
+      <div className="absolute inset-0 z-20 overflow-hidden pointer-events-none">
         <video
           ref={videoRef}
-          src={goldenVideo}
+          src={introVideo}
           autoPlay
           muted
           playsInline
           preload="auto"
-          /* CHANGE 2: Slow motion 0.5x speed add ki */
-          onLoadedMetadata={(e) => {
-            e.target.playbackRate = 0.5;
+          onTimeUpdate={handleVideoTimeUpdate}
+          onEnded={() => {
+            setIsPlaying(false);
+            setIsEnded(true);
+            setShowInvitationText(true);
+            setOverlayMotion(overlayMotionKeyframes[overlayMotionKeyframes.length - 1]);
           }}
-          onEnded={handleFinish}
           onPlay={() => setIsPlaying(true)}
-          /* CHANGE 3: object-cover use kiya taake video poori mobile screen par edge-to-edge fit ho */
           className="w-full h-full object-cover object-center absolute inset-0 block"
         />
       </div>
 
+      <div
+        className={`intro-invitation-copy${showInvitationText ? ' is-visible' : ''}`}
+        style={{
+          '--overlay-x': `${overlayMotion.x}px`,
+          '--overlay-y': `${overlayMotion.y}px`,
+          '--overlay-rotation': `${overlayMotion.rotation}deg`,
+          '--overlay-scale': overlayMotion.scale,
+        }}
+        aria-hidden={!showInvitationText}
+      >
+        <div className="intro-copy-content">
+          <div className="intro-copy-item intro-monogram" role="img" aria-label={`${coupleNames.first} and ${coupleNames.second}`}>
+            <svg viewBox="0 0 48 48" aria-hidden="true">
+              <circle cx="24" cy="24" r="17" />
+              <path d="M11 33c-4-4-5-8-3-11 4 1 6 4 6 8m-1-11c-2-5-1-9 2-11 3 3 3 7 0 11m19 14c4-4 5-8 3-11-4 1-6 4-6 8m1-11c2-5 1-9-2-11-3 3-3 7 0 11" />
+              <path d="M13 34c3 2 6 3 11 3s8-1 11-3" />
+            </svg>
+            <span>{coupleNames.first[0]} &amp; {coupleNames.second[0]}</span>
+          </div>
+          <p className="intro-copy-item intro-family-line">Together with their families</p>
+          <h1 className="intro-copy-names">
+            <span className="intro-copy-item intro-copy-name">{coupleNames.first}</span>
+            <span className="intro-copy-item intro-copy-ampersand" aria-hidden="true">&amp;</span>
+            <span className="intro-copy-item intro-copy-name">{coupleNames.second}</span>
+          </h1>
+          <svg className="intro-copy-item intro-floral-divider" viewBox="0 0 96 20" aria-hidden="true">
+            <path d="M2 10h34m24 0h34M39 10c4-8 14-8 18 0-4 8-14 8-18 0Z" />
+            <path d="M48 9c-5-7-10-6-10-2 0 3 5 4 10 2Zm0 2c5-7 10-6 10-2 0 3-5 4-10 2Z" />
+            <circle cx="48" cy="10" r="1.5" />
+          </svg>
+          <div className="intro-date-layout">
+            <span className="intro-copy-item intro-date-weekday">{weddingWeekday}</span>
+            <span className="intro-copy-item intro-date-separator" aria-hidden="true" />
+            <span className="intro-copy-item intro-date-day">{weddingDay}</span>
+            <span className="intro-copy-item intro-date-separator" aria-hidden="true" />
+            <span className="intro-copy-item intro-date-month-year">{weddingMonthYear}</span>
+          </div>
+        </div>
+      </div>
+
       {/* 4. TAP TO PLAY BUTTON (If browser paused autoPlay) */}
-      {!isPlaying && (
+      {!isPlaying && !isEnded && (
         <button
           onClick={handleManualPlay}
           className="absolute z-30 px-6 py-2.5 rounded-full bg-amber-500 text-stone-950 font-serif text-xs font-bold tracking-widest uppercase shadow-2xl border border-amber-300 animate-pulse cursor-pointer"
         >
           ▶ Tap To Play Video
+        </button>
+      )}
+
+      {isEnded && (
+        <button
+          onClick={handleFinish}
+          className="intro-open-button absolute z-30 px-6 py-3 rounded-full font-serif text-sm tracking-widest uppercase shadow-2xl cursor-pointer"
+        >
+          Open Invitation
         </button>
       )}
 

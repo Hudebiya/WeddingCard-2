@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import { useState, useEffect } from 'react';
 import { weddingData } from '../data/weddingData';
 
 export default function CountdownTimer() {
@@ -45,7 +45,7 @@ export default function CountdownTimer() {
     updateCountdown();
     const interval = setInterval(updateCountdown, 1000);
     return () => clearInterval(interval);
-  }, []);
+  }, [targetDate]);
 
   return (
     <section id="countdown" className="py-12 px-3 bg-ivory-50 dark:bg-stone-900 transition-colors text-center">
@@ -70,7 +70,10 @@ export default function CountdownTimer() {
               key={index}
               className="py-3 px-1 rounded-xl bg-white dark:bg-stone-800/90 border border-amber-500/25 shadow-sm flex flex-col items-center justify-center overflow-hidden"
             >
-              <span className="block font-serif text-2xl sm:text-3xl font-bold text-amber-600 dark:text-amber-400 tabular-nums leading-none">
+              <span
+                key={item.value}
+                className="countdown-number block font-serif text-2xl sm:text-3xl font-bold text-amber-600 dark:text-amber-400 tabular-nums leading-none"
+              >
                 {String(item.value).padStart(2, '0')}
               </span>
               <span className="block text-[9px] font-sans tracking-wider uppercase text-stone-500 dark:text-stone-400 mt-1.5 font-medium">
