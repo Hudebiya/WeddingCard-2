@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import SectionFloralDivider from './SectionFloralDivider';
 
 export default function RsvpForm() {
   const [name, setName] = useState('');
@@ -62,6 +63,7 @@ export default function RsvpForm() {
           <div className="mb-5">
             <p className="rsvp-form-eyebrow">A note for the couple</p>
             <h3 className="rsvp-form-title">Kindly reply</h3>
+            <SectionFloralDivider />
             <p className="rsvp-form-intro">Tuck your response into our little envelope.</p>
           </div>
 

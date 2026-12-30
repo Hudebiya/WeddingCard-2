@@ -1,8 +1,10 @@
+import SectionFloralDivider from './SectionFloralDivider';
+
 export default function DressCode() {
   const colors = [
     { name: "Blush", hex: "var(--rose-blush)" },
     { name: "Rose Gold", hex: "var(--rose-gold)" },
-    { name: "Deep Plum", hex: "var(--rose-text)" },
+    { name: "Deep Plum", hex: "var(--rose-accent-text)" },
   ];
 
   return (
@@ -14,9 +16,9 @@ export default function DressCode() {
         <h2 className="font-serif text-4xl sm:text-5xl text-stone-900 dark:text-ivory-50 mb-4">
           Dress Code &amp; Palette
         </h2>
-        <div className="w-16 h-0.5 bg-gold-500/40 mx-auto mb-8" />
+        <SectionFloralDivider />
 
-        <div className="inline-block px-6 py-2 rounded-full border border-gold-500/30 bg-gold-500/10 text-gold-700 dark:text-gold-300 font-cinzel text-sm uppercase tracking-widest mb-6">
+        <div className="dress-code-attire-badge inline-block px-6 py-2 rounded-full border border-gold-500/30 bg-gold-500/10 text-gold-700 dark:text-gold-300 font-cinzel text-sm uppercase tracking-widest mb-6">
           Black Tie &amp; Elegant Evening Attire
         </div>
 

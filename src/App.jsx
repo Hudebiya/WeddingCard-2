@@ -30,13 +30,15 @@ export default function App() {
     if (!videoFinished) return undefined;
 
     const container = document.getElementById('mobile-container');
-    const sections = Array.from(container?.querySelectorAll('main section') ?? []);
+    const sections = Array.from(container?.querySelectorAll('main section:not(.scratch-section)') ?? []);
     if (!container || sections.length === 0 || typeof window.IntersectionObserver !== 'function') {
       return undefined;
     }
     const revealTargets = [
       ...sections,
-      ...container.querySelectorAll('.wedding-schedule-item'),
+      ...container.querySelectorAll(
+        '.wedding-schedule-item, .section-floral-divider, .story-card',
+      ),
     ];
     let hasObserverReported = false;
 
@@ -72,6 +74,8 @@ export default function App() {
   }, [videoFinished]);
 
   const handleVideoCompleted = () => {
+    document.documentElement.classList.add('dark');
+    setDarkMode(true);
     setVideoFinished(true);
     // Start romantic wedding soundtrack when card opens
     setIsPlayingAudio(true);
@@ -82,7 +86,7 @@ export default function App() {
       {/* Mobile Device Frame */}
       <div 
         id="mobile-container"
-        className={`w-full max-w-[430px] h-[100svh] sm:h-[92vh] sm:min-h-[900px] bg-[var(--rose-background)] dark:bg-[var(--rose-text)] text-[var(--rose-text)] dark:text-[var(--rose-background)] sm:rounded-[42px] sm:border-[8px] sm:border-[var(--rose-text)]/80 shadow-[0_0_60px_rgba(74,44,47,0.24)] ${videoFinished ? 'overflow-y-auto' : 'overflow-y-hidden'} overflow-x-hidden relative flex flex-col transition-colors duration-500 scroll-smooth`}
+        className={`w-full max-w-[430px] h-[100svh] sm:h-[92vh] sm:min-h-[900px] bg-[var(--rose-background)] text-[var(--rose-text)] sm:rounded-[42px] sm:border-[8px] sm:border-[var(--rose-text)]/80 shadow-[0_0_60px_rgba(74,21,37,0.24)] ${videoFinished ? 'overflow-y-auto' : 'overflow-y-hidden'} overflow-x-hidden relative flex flex-col transition-colors duration-500 scroll-smooth`}
       >
         
         {/* 1. INTRO VIDEO (Plays once at start, then reveals card) */}

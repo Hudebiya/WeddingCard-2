@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import SectionFloralDivider from './SectionFloralDivider';
 
 const schedule = [
   { time: '5:00 PM', label: 'Guests Arrive' },
@@ -44,6 +45,7 @@ export default function TimelineSection() {
         <h2 id="schedule-heading" className="wedding-schedule-title">
           Wedding Day Schedule
         </h2>
+        <SectionFloralDivider />
         <ol ref={listRef} className="wedding-schedule-list">
           {schedule.map((item) => (
             <li className="wedding-schedule-item" key={item.time}>

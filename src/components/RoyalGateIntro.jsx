@@ -198,7 +198,7 @@ export default function RoyalGateIntro({ onVideoEnd }) {
       {!isPlaying && !isEnded && (
         <button
           onClick={handleManualPlay}
-          className="absolute z-30 px-6 py-2.5 rounded-full bg-amber-500 text-stone-950 font-serif text-xs font-bold tracking-widest uppercase shadow-2xl border border-amber-300 animate-pulse cursor-pointer"
+          className="theme-button-primary theme-button-bordered absolute z-30 px-6 py-2.5 rounded-full font-serif text-xs font-bold tracking-widest uppercase shadow-2xl border animate-pulse cursor-pointer"
         >
           ▶ Tap To Play Video
         </button>
@@ -216,7 +216,7 @@ export default function RoyalGateIntro({ onVideoEnd }) {
       {/* 5. SKIP INTRO BUTTON */}
       <button
         onClick={handleFinish}
-        className="absolute top-5 right-4 z-30 text-[10px] font-sans uppercase tracking-[0.2em] text-amber-200 bg-black/60 border border-amber-500/40 backdrop-blur-md px-3.5 py-1.5 rounded-full cursor-pointer hover:bg-stone-900 active:scale-95 transition-all shadow-lg"
+        className="theme-intro-skip absolute top-5 right-4 z-30 border text-[10px] font-sans uppercase tracking-[0.2em] backdrop-blur-md px-3.5 py-1.5 rounded-full cursor-pointer active:scale-95 transition-all shadow-lg"
       >
         Skip Intro ✕
       </button>

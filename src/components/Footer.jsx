@@ -37,7 +37,7 @@ export default function Footer() {
         <div className="pt-2">
           <button
             onClick={scrollToTop}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-amber-500/40 text-amber-600 dark:text-amber-400 hover:bg-amber-500/10 text-xs font-sans tracking-widest uppercase transition-all shadow-sm active:scale-95 cursor-pointer"
+            className="theme-button-outline theme-dark-contrast-control inline-flex items-center gap-1.5 px-4 py-2 rounded-full border text-xs font-sans tracking-widest uppercase transition-all shadow-sm active:scale-95 cursor-pointer"
             title="Back to Top"
           >
             <svg className="w-3.5 h-3.5" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">

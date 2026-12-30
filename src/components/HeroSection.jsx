@@ -1,4 +1,5 @@
 import { weddingData } from '../data/weddingData';
+import SectionFloralDivider from './SectionFloralDivider';
 
 export default function HeroSection() {
   const { coupleNames, venue } = weddingData;
@@ -22,7 +23,7 @@ export default function HeroSection() {
         </svg>
         
         {/* Monogram */}
-        <div className="mx-auto w-14 h-14 rounded-full border border-[var(--rose-gold)]/60 flex items-center justify-center mb-5 bg-[var(--rose-background)]/70 dark:bg-[var(--rose-text)]/70">
+        <div className="mx-auto w-14 h-14 rounded-full border border-[var(--rose-gold)]/60 flex items-center justify-center mb-5 bg-[var(--rose-background)]/70 dark:bg-[var(--rose-card)]/70">
           <span className="font-serif text-xl text-[var(--rose-gold)] dark:text-[var(--rose-blush)] font-semibold tracking-wider">
             {coupleNames.first[0]} &amp; {coupleNames.second[0]}
           </span>
@@ -33,20 +34,20 @@ export default function HeroSection() {
         </p>
 
         {/* Couple Names */}
-        <h1 className="hero-script text-[3.35rem] sm:text-[4.25rem] text-[var(--rose-text)] dark:text-[var(--rose-background)] leading-none mb-4">
+        <h1 className="hero-script text-[3.35rem] sm:text-[4.25rem] text-[var(--rose-text)] dark:text-[var(--rose-text)] leading-none mb-4">
           <span className="hero-name hero-name-first">{coupleNames.first}</span>{' '}
           <span className="hero-name hero-name-amp text-[var(--rose-gold)] dark:text-[var(--rose-blush)]">&amp;</span>{' '}
           <span className="hero-name hero-name-second">{coupleNames.second}</span>
         </h1>
 
-        <div className="floral-divider" aria-hidden="true"><span /></div>
+        <SectionFloralDivider />
 
-        <p className="font-serif text-[15px] leading-relaxed text-[var(--rose-text)]/80 dark:text-[var(--rose-background)]/85 max-w-xs mx-auto my-5">
+        <p className="font-serif text-[15px] leading-relaxed text-[var(--rose-text)]/80 dark:text-[var(--rose-text)]/85 max-w-xs mx-auto my-5">
           "Cordially invite you to celebrate our sacred union and joyful wedding ceremony."
         </p>
 
         {/* Venue Badge */}
-        <div className="space-y-2 text-[11px] font-sans tracking-wider uppercase text-[var(--rose-text)] dark:text-[var(--rose-background)]">
+        <div className="space-y-2 text-[11px] font-sans tracking-wider uppercase text-[var(--rose-text)] dark:text-[var(--rose-text)]">
           <div className="flex items-center justify-center gap-2 py-2 px-3 rounded-full bg-[var(--rose-blush)]/25 border border-[var(--rose-gold)]/35">
             <svg className="w-3.5 h-3.5 text-[var(--rose-gold)] dark:text-[var(--rose-blush)]" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />

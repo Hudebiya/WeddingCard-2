@@ -1,4 +1,5 @@
 import { weddingData } from '../data/weddingData';
+import SectionFloralDivider from './SectionFloralDivider';
 
 export default function VenueSection() {
   const { venue } = weddingData;
@@ -16,7 +17,7 @@ export default function VenueSection() {
           <h2 className="font-serif text-4xl sm:text-5xl text-stone-900 dark:text-ivory-50">
             {venue.name}
           </h2>
-          <div className="w-16 h-0.5 bg-gold-500/40 mx-auto mt-4" />
+          <SectionFloralDivider />
         </div>
 
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 items-center">
@@ -44,7 +45,7 @@ export default function VenueSection() {
                 href={directionsUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-8 py-3.5 rounded-full bg-gold-500 hover:bg-gold-600 text-stone-950 font-sans font-medium text-xs tracking-widest uppercase transition-all shadow-lg hover:shadow-gold-500/20"
+                className="theme-button-primary inline-flex items-center gap-2 px-8 py-3.5 rounded-full font-sans font-medium text-xs tracking-widest uppercase transition-all shadow-lg"
               >
                 <svg className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                   <polygon points="3 11 22 2 13 21 11 13 3 11" />

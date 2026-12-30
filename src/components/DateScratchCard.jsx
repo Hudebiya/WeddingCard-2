@@ -1,16 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { weddingData } from '../data/weddingData';
 
-const confettiPieces = Array.from({ length: 10 }, (_, index) => index);
-
 export default function DateScratchCard() {
   const canvasRef = useRef(null);
   const isScratching = useRef(false);
   const scratchMoves = useRef(0);
-  const isRevealedRef = useRef(false);
-  const hasScratched = useRef(false);
   const [isRevealed, setIsRevealed] = useState(false);
-  const [showConfetti, setShowConfetti] = useState(false);
 
   useEffect(() => {
     const canvas = canvasRef.current;
@@ -36,7 +31,8 @@ export default function DateScratchCard() {
       context.fillStyle = gradient;
       context.fillRect(0, 0, bounds.width, bounds.height);
 
-      context.fillStyle = 'rgba(255, 246, 243, 0.22)';
+      context.globalAlpha = 0.22;
+      context.fillStyle = colors.getPropertyValue('--rose-background').trim();
       for (let x = 14; x < bounds.width; x += 24) {
         for (let y = 12; y < bounds.height; y += 24) {
           context.beginPath();
@@ -44,8 +40,9 @@ export default function DateScratchCard() {
           context.fill();
         }
       }
+      context.globalAlpha = 1;
 
-      context.fillStyle = '#FFF6F3';
+      context.fillStyle = colors.getPropertyValue('--rose-accent-text').trim();
       context.font = '600 17px "Cormorant Garamond", Georgia, serif';
       context.textAlign = 'center';
       context.textBaseline = 'middle';
@@ -53,24 +50,15 @@ export default function DateScratchCard() {
     };
 
     drawLayer();
-    const observer = new ResizeObserver(() => {
-      if (!hasScratched.current && !isRevealedRef.current) drawLayer();
-    });
+    const observer = new ResizeObserver(drawLayer);
     observer.observe(canvas);
     return () => observer.disconnect();
   }, []);
 
-  const revealVenue = () => {
-    if (isRevealedRef.current) return;
-    isRevealedRef.current = true;
-    setIsRevealed(true);
-    setShowConfetti(true);
-  };
-
   const checkScratchProgress = () => {
     const canvas = canvasRef.current;
     const context = canvas?.getContext('2d');
-    if (!canvas || !context || isRevealedRef.current) return;
+    if (!canvas || !context) return;
 
     const pixels = context.getImageData(0, 0, canvas.width, canvas.height).data;
     let clearedPixels = 0;
@@ -80,13 +68,13 @@ export default function DateScratchCard() {
       if (pixels[index] < 32) clearedPixels += 1;
     }
 
-    if (clearedPixels / totalPixels >= 0.5) revealVenue();
+    if (clearedPixels / totalPixels >= 0.45) setIsRevealed(true);
   };
 
   const scratchAt = (event) => {
     const canvas = canvasRef.current;
     const context = canvas?.getContext('2d');
-    if (!canvas || !context || !isScratching.current || isRevealedRef.current) return;
+    if (!canvas || !context || !isScratching.current) return;
 
     const bounds = canvas.getBoundingClientRect();
     const x = event.clientX - bounds.left;
@@ -105,10 +93,9 @@ export default function DateScratchCard() {
   };
 
   const handlePointerDown = (event) => {
-    if (isRevealedRef.current) return;
+    if (!event.isPrimary || event.button !== 0) return;
     event.preventDefault();
     isScratching.current = true;
-    hasScratched.current = true;
     scratchMoves.current = 0;
     event.currentTarget.setPointerCapture(event.pointerId);
 
@@ -146,31 +133,24 @@ export default function DateScratchCard() {
           {weddingData.venue.name}
         </p>
         <p className="scratch-instruction">Scratch to reveal the venue</p>
-        <canvas
-          ref={canvasRef}
-          className={`scratch-layer${isRevealed ? ' is-revealed' : ''}`}
-          aria-hidden="true"
-          onPointerDown={handlePointerDown}
-          onPointerMove={scratchAt}
-          onPointerUp={handlePointerUp}
-          onPointerCancel={handlePointerUp}
-          onLostPointerCapture={handlePointerUp}
-          onContextMenu={(event) => event.preventDefault()}
-          width={700}
-          height={220}
-        />
-        {showConfetti && (
-          <div className="scratch-confetti" aria-hidden="true">
-            {confettiPieces.map((piece) => (
-              <span key={piece} />
-            ))}
-          </div>
+        {!isRevealed && (
+          <canvas
+            ref={canvasRef}
+            className="scratch-layer"
+            aria-hidden="true"
+            onPointerDown={handlePointerDown}
+            onPointerMove={scratchAt}
+            onPointerUp={handlePointerUp}
+            onPointerCancel={handlePointerUp}
+            onLostPointerCapture={handlePointerUp}
+            onContextMenu={(event) => event.preventDefault()}
+          />
         )}
       </div>
       <button
         type="button"
         className="scratch-reveal-button"
-        onClick={revealVenue}
+        onClick={() => setIsRevealed(true)}
         aria-controls="scratch-revealed-venue"
       >
         Reveal wedding venue

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import SectionFloralDivider from './SectionFloralDivider';
 
 export default function PhotoGallery() {
   const [currentIndex, setCurrentIndex] = useState(0);
@@ -57,7 +58,7 @@ export default function PhotoGallery() {
         <h2 className="font-serif text-3xl text-stone-900 dark:text-ivory-50 mb-4">
           Event Gallery
         </h2>
-        <div className="w-12 h-0.5 bg-amber-500/40 mx-auto mb-6" />
+        <SectionFloralDivider />
 
         {/* SINGLE CARD AUTO-LOOP SLIDESHOW */}
         <div className="relative w-full h-[380px] rounded-3xl overflow-hidden shadow-2xl border-2 border-amber-500/40 bg-black group">
@@ -93,7 +94,7 @@ export default function PhotoGallery() {
           {/* Left Arrow Button */}
           <button
             onClick={prevSlide}
-            className="absolute left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-stone-950/60 border border-amber-500/40 text-amber-300 flex items-center justify-center hover:bg-stone-900 active:scale-95 transition-all cursor-pointer backdrop-blur-sm"
+            className="theme-gallery-arrow theme-dark-contrast-control absolute left-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full border flex items-center justify-center active:scale-95 transition-all cursor-pointer backdrop-blur-sm"
             aria-label="Previous"
           >
             ‹
@@ -102,20 +103,20 @@ export default function PhotoGallery() {
           {/* Right Arrow Button */}
           <button
             onClick={nextSlide}
-            className="absolute right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-stone-950/60 border border-amber-500/40 text-amber-300 flex items-center justify-center hover:bg-stone-900 active:scale-95 transition-all cursor-pointer backdrop-blur-sm"
+            className="theme-gallery-arrow theme-dark-contrast-control absolute right-3 top-1/2 -translate-y-1/2 z-20 w-8 h-8 rounded-full border flex items-center justify-center active:scale-95 transition-all cursor-pointer backdrop-blur-sm"
             aria-label="Next"
           >
             ›
           </button>
 
           {/* Dots Indicators */}
-          <div className="absolute top-4 right-4 z-20 flex gap-1.5 bg-stone-950/60 px-2.5 py-1.5 rounded-full border border-amber-500/30 backdrop-blur-sm">
+          <div className="theme-gallery-dots absolute top-4 right-4 z-20 flex gap-1.5 px-2.5 py-1.5 rounded-full border backdrop-blur-sm">
             {photos.map((_, i) => (
               <button
                 key={i}
                 onClick={() => setCurrentIndex(i)}
-                className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                  i === currentIndex ? 'w-5 bg-amber-400' : 'w-1.5 bg-stone-500'
+                className={`gallery-dot h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
+                  i === currentIndex ? 'w-5 is-active' : 'w-1.5'
                 }`}
               />
             ))}
